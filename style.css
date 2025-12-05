@@ -1,0 +1,150 @@
+/* ----------------------------------------------------------
+   BASE
+---------------------------------------------------------- */
+body {
+  font-family: sans-serif;
+  background: #333;
+  margin: 0;
+  color: white;
+}
+
+
+/* ----------------------------------------------------------
+   LAYOUT
+---------------------------------------------------------- */
+.l-center {
+  width: 400px;
+  margin: 50px auto;
+}
+
+/* ----------------------------------------------------------
+   MODULE (BEM)
+---------------------------------------------------------- */
+
+/* Contenedor principal del reproductor */
+.player {
+  background: #222;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border: 2px solid transparent;
+}
+
+/* Imagen del álbum */
+.player__art {
+  width: 40%;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  transition: opacity .3s;
+}
+
+/* Título */
+.player__title {
+  margin: 0;
+  color: #1db954;
+  font-size: 24px;
+}
+
+/* Artista */
+.player__artist {
+  color: #aaa;
+  margin: 5px 0 20px 0;
+}
+
+/* Barra de progreso */
+.player__progress {
+  width: 100%;
+  height: 5px;
+  background: #555;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.player__progress-fill {
+  width: 70%;
+  height: 100%;
+  background: #1db954;
+}
+
+/* Controles */
+.player__controls button {
+  margin: 0 10px;
+}
+
+
+/* ----------------------------------------------------------
+   OOCSS: BOTONES
+---------------------------------------------------------- */
+
+/* Estructura */
+.btn-control {
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: white;
+}
+
+/* Piel primaria (Play) */
+.skin-primary {
+  background: #1db954;
+  padding: 15px 30px;
+  font-size: 18px;
+}
+
+/* Piel secundaria (Prev/Next) */
+.skin-secondary {
+  background: #444;
+}
+
+
+/* ----------------------------------------------------------
+   STATE
+---------------------------------------------------------- */
+
+/* Cuando está sonando (antes era .playing-now) */
+.player--playing {
+  border-color: #1db954;
+}
+
+/* Cuando está pausado, en este caso solo está activado el "playing", se necesita un JS para que cambie el estado */
+.is-paused .player__art {
+  opacity: 0.4;
+}
+
+
+/* ----------------------------------------------------------
+   THEME
+---------------------------------------------------------- */
+
+.theme-retro .player {
+  background: #ffeb3b;
+  color: black;
+  border: 4px solid black;
+  box-shadow: 6px 6px 0px black;
+}
+
+.theme-retro .player__title {
+  color: #d32f2f;
+}
+
+.theme-retro .btn-control {
+  color: black;
+}
+
+.theme-retro .skin-primary {
+  background: #ff5722;
+}
+
+.theme-retro .skin-secondary {
+  background: #8d6e63;
+}
+
+.theme-retro .player__progress {
+  background: black;
+}
+
+.theme-retro .player__progress-fill {
+  background: #d32f2f;
+}
